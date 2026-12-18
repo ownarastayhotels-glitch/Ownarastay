@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة تحكم أونارا</title>
+<style>body{font-family:sans-serif;max-width:600px;margin:auto;padding:20px;background:#f5ecda}.card{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}button{width:100%;padding:14px;background:#3f5a38;color:#fff;border:0;border-radius:10px;font-size:16px}</style></head>
+<body><h2 style="text-align:center">لوحة تحكم OWNARA</h2>
+<div class="card"><label>اسم المستخدم</label><input id="user" value="ownarastayhotels-glitch"><label>اسم المستودع</label><input id="repo" value="Ownarastay"><label>توكن GitHub</label><input id="token" type="password" placeholder="ghp_..."></div>
+<div class="card"><label>نص العرض</label><input id="offer"><label>إظهار؟</label><select id="showOffer"><option value="true">نعم</option><option value="false">لا</option></select></div>
+<div class="card"><h3>أونارا 1</h3><input id="wa1"><select id="st1"><option>متاح</option><option>مكتمل</option><option>قريباً</option></select></div>
+<div class="card"><h3>أونارا 2</h3><input id="wa2"><select id="st2"><option>متاح</option><option>مكتمل</option><option>قريباً</option></select></div>
+<div class="card"><h3>أونارا 3</h3><input id="wa3"><select id="st3"><option>متاح</option><option>مكتمل</option><option>قريباً</option></select></div>
+<button onclick="load()">تحميل الحالي</button><button onclick="save()" style="background:#0a7a42;margin-top:10px">حفظ ونشر للكل ✅</button><p id="msg" style="text-align:center"></p>
+<script>
+async function load(){let u=user.value,r=repo.value;let res=await fetch(`https://api.github.com/repos/${u}/${r}/contents/config.json`);let j=await res.json();let d=JSON.parse(atob(j.content));for(let k in d) if(document.getElementById(k)) document.getElementById(k).value=d[k];msg.textContent='تم التحميل ✅';}
+async function save(){let u=user.value,r=repo.value,t=token.value;let res=await fetch(`https://api.github.com/repos/${u}/${r}/contents/config.json`);let j=await res.json();let d={offer:offer.value,showOffer:showOffer.value==='true',wa1:wa1.value,st1:st1.value,wa2:wa2.value,st2:st2.value,wa3:wa3.value,st3:st3.value};let body={message:'تحديث',content:btoa(unescape(encodeURIComponent(JSON.stringify(d,null,2)))),sha:j.sha};let up=await fetch(`https://api.github.com/repos/${u}/${r}/contents/config.json`,{method:'PUT',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});msg.textContent=up.ok?'تم النشر ✅':'خطأ في التوكن';}
+</script></body></html>
