@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ownarastay.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ownarastay.com/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://ownarastay.com/images/hotel-facade.webp</image:loc></image:image>
+    <image:image><image:loc>https://ownarastay.com/images/apt2-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://ownarastay.com/images/apt3-reception.webp</image:loc></image:image>
+    <image:image><image:loc>https://ownarastay.com/images/og-cover.jpg</image:loc></image:image>
+  </url>
+</urlset>
